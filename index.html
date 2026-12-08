@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotaract Club of Agni College of Technology | Service Above Self</title>
+<meta name="theme-color" content="#0c1b3d">
+<meta name="description" content="The story of the Rotaract Club of Agni College of Technology: who we are, the projects we run, and the year we keep. Sponsored by the Rotary Club of Chennai Legends, District 3234.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ----------
+   One typeface. Type scale = base × 1.618 (golden ratio):
+   s0 18px · s1 29px · s2 47px · s3 76px  (small text sits at half a step, base ÷ √1.618) */
+:root{
+  --phi:1.618;
+  --u:clamp(1rem,.94rem + .3vw,1.125rem);
+  --s-half:calc(var(--u) / 1.272);
+  --s0:var(--u);
+  --s1:clamp(1.3rem,1.05rem + 1.1vw,1.85rem);
+  --s2:clamp(2rem,1.3rem + 3vw,3rem);
+  --s3:clamp(2.6rem,1.2rem + 6.2vw,4.75rem);
+  --deep:#0c1b3d; --blue:#0e387a; --paper:#f5f5f7; --text:#1d1d1f; --mute:#515156;
+  --cran:#d41367; --gold:#f7a81b;
+  --pad:clamp(20px,6vw,88px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{font-family:var(--font);font-size:var(--s0);line-height:var(--phi);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:500;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.chapter{padding-block:clamp(64px,11vw,140px)}
+.dark{background:var(--deep);color:#e8edf7}
+.dark h2,.dark h3{color:#fff}
+.soft{background:var(--paper)}
+h2{font-size:var(--s2);max-width:14em}
+.lead{font-size:var(--s1);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:24em;margin-top:var(--s1);color:var(--mute)}
+.dark .lead{color:#aebbd6}
+.skip{position:absolute;left:-9999px;background:var(--gold);color:var(--deep);padding:10px 18px;font-weight:800;z-index:99}
+.skip:focus{left:0}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;height:52px;background:rgba(12,27,61,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:var(--s-half);letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+nav ul{display:flex;gap:clamp(16px,3vw,36px)}
+nav ul a{color:#dbe3f3;font-size:var(--s-half);font-weight:600}
+nav ul a:hover{color:#fff}
+@media(max-width:640px){.brand span{display:none}nav ul{overflow-x:auto;gap:18px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul a{white-space:nowrap;font-weight:700}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:calc(52px + var(--s1)) var(--s1);background:radial-gradient(90% 70% at 85% 110%,rgba(212,19,103,.38),transparent 60%),radial-gradient(70% 60% at 0% 0%,rgba(14,56,122,.9),transparent 70%),var(--deep)}
+.hero .logo{width:calc(var(--s1) * 2.618);height:calc(var(--s1) * 2.618);border-radius:50%;object-fit:cover;margin-bottom:var(--s1);box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.hero h1{font-size:var(--s3);color:#fff;max-width:9em}
+.hero p{font-size:var(--s1);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:#c3cde3;max-width:22em;margin-top:var(--s1)}
+.hero .cap{display:block;font-weight:800;color:var(--gold);margin-bottom:calc(var(--s0) * .8)}
+.hero .logo,.hero .cap,.hero h1,.hero p{opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.16,.84,.44,1) forwards}
+.hero .cap{animation-delay:.15s}.hero h1{animation-delay:.3s}.hero p{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- Chapter 1: scroll-lit story ---------- */
+.story{font-size:var(--s2);font-weight:800;letter-spacing:-.035em;line-height:1.12;max-width:17em}
+.story .w{color:#c9cdd6;transition:color .35s}
+.story .w.on{color:var(--text)}
+.story .w.on.key{color:var(--cran)}
+
+/* ---------- Mission / vision ---------- */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) calc(var(--s1) * 1.618);margin-top:var(--s2)}
+.mv h3{font-size:var(--s1);margin-bottom:var(--s0);color:var(--gold)}
+.mv p{font-size:var(--s0);color:#c3cde3;max-width:30em}
+@media(max-width:760px){.mv{grid-template-columns:1fr}}
+
+/* ---------- Avenues (golden split rows) ---------- */
+.rows{margin-top:var(--s2)}
+.row{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s1);padding-block:var(--s1);border-top:1px solid #d2d2d7;align-items:baseline}
+.row:last-child{border-bottom:1px solid #d2d2d7}
+.row h3{font-size:var(--s1)}
+.row p{color:var(--mute);max-width:32em}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Projects ---------- */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s0);margin-top:var(--s2)}
+.panel{min-height:clamp(240px,30vw,360px);padding:var(--s1);border-radius:28px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.panel h3{font-size:var(--s2);color:#fff;margin-bottom:var(--s0)}
+.panel p{font-size:var(--s0);line-height:1.4;max-width:15em;opacity:.92}
+.p1{background:var(--cran)}.p2{background:var(--blue)}.p3{background:var(--gold);color:var(--deep)}.p3 h3{color:var(--deep)}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.panel{min-height:300px}}
+
+/* ---------- Rhythm of the year ---------- */
+.when{margin-top:var(--s2)}
+.when div{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s1);padding-block:var(--s1);border-top:1px solid rgba(255,255,255,.18)}
+.when div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.when dt{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.when dd{color:#aebbd6;max-width:30em}
+.when dd b{color:#fff;display:block;font-size:calc(var(--s0) * 1.272);margin-bottom:2px}
+@media(max-width:700px){.when div{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Board ---------- */
+.core{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1) var(--s0);margin-top:var(--s2)}
+.core li b{display:block;font-size:var(--s1);line-height:1.1;letter-spacing:-.03em}
+.core li span{color:var(--cran);font-weight:600;font-size:var(--s-half)}
+.teams{margin-top:var(--s2)}
+.team{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s0);padding-block:var(--s0);border-top:1px solid #d2d2d7}
+.team h3{font-size:var(--s0);letter-spacing:-.01em}
+.team p{color:var(--mute)}
+.team p b{color:var(--text);font-weight:600}
+@media(max-width:860px){.core{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.core{grid-template-columns:1fr}}
+@media(max-width:600px){.team{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- Parent club ---------- */
+.parent{text-align:center}
+.parent h2{margin-inline:auto;font-size:var(--s1)}
+.parent img{margin:var(--s1) auto 0;width:min(100%,520px);height:auto}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin-top:var(--s2)}
+details{border-top:1px solid #d2d2d7}
+details:last-child{border-bottom:1px solid #d2d2d7}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding-block:var(--s0);font-weight:800;font-size:var(--s1);letter-spacing:-.025em;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;color:var(--cran);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:var(--s0);max-width:34em}
+
+/* ---------- Contact + footer ---------- */
+.contact h2{font-size:var(--s3);max-width:8em}
+.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-top:var(--s2)}
+.reach h3{font-size:var(--s0);color:var(--gold);margin-bottom:6px;letter-spacing:-.01em}
+.reach p,.reach a{color:#dbe3f3;font-size:var(--s0);overflow-wrap:anywhere}
+.reach a:hover{color:#fff;text-decoration:underline}
+.join{display:inline-block;margin-top:var(--s1);background:#fff;color:var(--deep);font-weight:800;padding:14px 30px;border-radius:999px}
+.join:hover{background:var(--gold)}
+@media(max-width:760px){.reach{grid-template-columns:1fr}.contact h2{font-size:var(--s2)}}
+footer{background:var(--deep);color:#8f9dbb;font-size:var(--s-half);padding-block:var(--s1);border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s0);align-items:center;justify-content:space-between}
+footer .chip{background:#fff;padding:8px 14px;border-radius:10px}
+footer .chip img{height:36px;width:auto}
+
+
+/* ---------- Captions, stats, project story ---------- */
+.eyebrow{display:block;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;text-transform:uppercase;color:var(--cran);margin-bottom:1em}
+.dark .eyebrow,.hero .eyebrow{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s1) var(--s0);margin-top:var(--s2)}
+.stats b{display:block;font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.stats span{display:block;margin-top:.6em;font-weight:700;color:#aebbd6;font-size:var(--s-half);line-height:1.3}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:last-child{grid-column:1/-1}}
+.month{margin-top:calc(var(--s2) * 1.6)}
+.month h3{font-size:var(--s2);color:var(--deep)}
+.month p{font-size:var(--s1);line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--mute);max-width:24em;margin-top:.4em}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) calc(var(--s1) * 1.5);padding-block:var(--s2);border-top:1px solid #d2d2d7;align-items:start;margin-top:var(--s1)}
+.pj.alt .gal{order:2}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border:2px dashed #aeb3c2;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:var(--mute);font-weight:800;font-size:var(--s-half);padding:12px}
+.ph:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.ph:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+.ph small{display:block;font-weight:600;opacity:.75;margin-top:4px;overflow-wrap:anywhere}
+.ph.wide{aspect-ratio:21/9;margin-top:var(--s2)}
+.ph.filled{border:0;background:#000}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj h4{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tag{font-weight:700;color:var(--cran);margin-top:.5em;line-height:1.35}
+.pj .story-p{margin-top:var(--s0);color:var(--text);max-width:34em}
+.role{display:inline-block;font-weight:800;font-size:var(--s-half);padding:4px 12px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.r-org{background:var(--cran)}.r-co{background:var(--blue)}.r-sup{background:var(--gold);color:var(--deep)}
+.facts{margin-top:var(--s0)}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding-block:8px;border-top:1px solid #d2d2d7}
+.facts dt{font-weight:800;font-size:var(--s-half);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.facts dd{font-weight:700}
+.out{margin-top:var(--s0)}
+.out li{padding-left:1.1em;position:relative;color:var(--mute);margin-top:4px}
+.out li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@media(max-width:860px){.pj{grid-template-columns:1fr}.pj.alt .gal{order:0}}
+@media(max-width:420px){.facts div{grid-template-columns:1fr;gap:0}}
+
+
+/* ---------- Home cards + filters ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
+.chip-b{font:inherit;font-weight:800;font-size:var(--s-half);padding:8px 18px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer}
+.chip-b[aria-pressed="true"]{background:var(--deep);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:var(--s1)}
+.pc{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,27,61,.16)}
+.pc .ph{border:0;border-bottom:2px dashed #aeb3c2;border-radius:0;aspect-ratio:16/10}
+.pc .ph.filled{border-bottom:0}
+.pc-b{padding:var(--s0);display:flex;flex-direction:column;gap:6px;flex:1}
+.pc-b .eyebrow{margin-bottom:0;font-size:calc(var(--s-half) * .9)}
+.pc-b h4{font-size:calc(var(--s0) * 1.272);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.pc-b .role{margin:0;align-self:flex-start}
+.pc-b .fig{font-weight:700;color:var(--mute);margin-top:auto;padding-top:6px}
+.pc-b .go{font-weight:800;color:var(--cran);font-size:var(--s-half)}
+.pc[hidden]{display:none}
+.btn{display:inline-block;margin-top:var(--s1);background:var(--deep);color:#fff;font-weight:800;padding:14px 30px;border-radius:999px}
+.btn:hover{background:var(--cran)}
+.pj{scroll-margin-top:70px}
+
+
+/* ================= v3: template-style home ================= */
+nav .join-nav{background:var(--gold);color:var(--deep)!important;font-weight:800;padding:7px 18px;border-radius:999px}
+nav ul{align-items:center}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.ph.herobg{position:absolute;inset:0;border:0!important;border-radius:0;background:none;aspect-ratio:auto!important;opacity:.38;padding:0;display:block}
+.ph.herobg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s1)}
+.hero .ctas a{opacity:1;transform:none;animation:none}
+.cta{display:inline-block;font-weight:800;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--deep)}
+.cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cta:hover{background:#fff;color:var(--deep)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(12,27,61,.18);margin-top:calc(var(--s2) * -1.3);position:relative;z-index:2;overflow:hidden}
+.strip div{padding:var(--s1);border-left:1px solid #e3e3e8}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cran)}
+.strip span{display:block;margin-top:.5em;font-weight:700;color:var(--mute);font-size:var(--s-half)}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid #e3e3e8}}
+.after-strip{padding-top:calc(var(--s2) * 1.2)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s1) calc(var(--s1) * 2);align-items:start}
+.split p.body{font-size:var(--s0);max-width:34em;margin-top:var(--s0)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badges span{font-weight:800;font-size:var(--s-half);padding:8px 16px;border-radius:999px;background:var(--paper);color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--s2)}
+.card{background:var(--paper);border-radius:24px;padding:var(--s1)}
+.card .eyebrow{margin-bottom:.5em}
+.card h3{font-size:var(--s1);margin-bottom:.5em}
+.card p{color:var(--mute)}
+@media(max-width:860px){.tri{grid-template-columns:1fr}}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:var(--s2)}
+.av-c{border-radius:28px;padding:var(--s1);min-height:clamp(220px,24vw,300px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .25s}
+.av-c:hover{transform:translateY(-6px)}
+.av-c i{font-style:normal;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;margin-bottom:auto;opacity:.85}
+.av-c h3{font-size:var(--s1);color:inherit;margin-bottom:.4em}
+.av-c p{line-height:1.4;font-weight:600}
+.a1{background:var(--cran)}.a2{background:var(--blue)}.a3{background:var(--gold);color:var(--deep)}.a4{background:var(--deep)}
+.also{margin-top:var(--s1);font-weight:700;color:var(--mute)}
+@media(max-width:960px){.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.four{grid-template-columns:1fr}}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(110px,17vw,210px);gap:12px;margin-top:var(--s2)}
+.mosaic .ph{aspect-ratio:auto!important;height:100%;border-radius:20px}
+.mosaic .ph.g1{grid-column:span 2;grid-row:span 2}
+.mosaic .ph.g4{grid-column:span 2}
+@media(max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic .ph.g4{grid-column:span 2}}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s1) calc(var(--s1) * 1.6);margin-top:var(--s2);align-items:start}
+.cal{background:rgba(255,255,255,.06);border-radius:24px;padding:var(--s0)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h h3{font-size:var(--s1)}
+.cal-h button{font:inherit;font-weight:800;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.cal-h button:hover{background:var(--gold);color:var(--deep)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-g .dn{font-weight:800;font-size:var(--s-half);color:#aebbd6;padding-block:6px}
+.cal-g button,.cal-g i{aspect-ratio:1;border:0;border-radius:12px;font:inherit;font-weight:700;background:transparent;color:#dbe3f3}
+.cal-g button{cursor:pointer;position:relative}
+.cal-g button.has{background:rgba(247,168,27,.2);color:#fff}
+.cal-g button.has::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.cal-g button.sel{background:var(--gold);color:var(--deep)}
+.cal-g button.sel::after{background:var(--deep)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:var(--s0)}
+.tabs button,.tabs select{font:inherit;font-weight:800;font-size:var(--s-half);padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.tabs select{margin-left:auto}.tabs option{color:#000}
+.evl{display:grid;gap:10px}
+.evi{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);color:#fff}
+.evi:hover{background:rgba(255,255,255,.14)}
+.evi time{text-align:center;font-weight:800;line-height:1.05;color:var(--gold)}
+.evi time b{display:block;font-size:var(--s1);color:#fff}
+.evi h4{font-size:calc(var(--s0) * 1.1);letter-spacing:-.02em}
+.evi p{color:#aebbd6;font-weight:600;font-size:var(--s-half)}
+.empty{color:#aebbd6;font-weight:700;padding:var(--s0);border:2px dashed rgba(255,255,255,.25);border-radius:18px}
+@media(max-width:900px){.ev{grid-template-columns:1fr}}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1) 18px;margin-top:var(--s2)}
+.pp{text-align:left}
+.pp .ph.avatar{width:clamp(84px,10vw,112px);aspect-ratio:1!important;border-radius:50%;padding:0;font-size:var(--s1);color:var(--blue);display:flex;margin-bottom:12px}
+.pp .ph.avatar img{border-radius:50%}
+.pp b{display:block;font-size:calc(var(--s0) * 1.15);line-height:1.15;letter-spacing:-.02em}
+.pp span{color:var(--cran);font-weight:700;font-size:var(--s-half)}
+@media(max-width:860px){.people{grid-template-columns:repeat(2,1fr)}}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--s2)}
+.perks .card{background:#fff}
+@media(max-width:700px){.perks{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--s1);counter-reset:s}
+.steps div{border-top:4px solid var(--cran);padding-top:12px}
+.steps i{font-style:normal;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;color:var(--cran)}
+.steps b{display:block;font-size:var(--s1);letter-spacing:-.03em}
+.steps p{color:var(--mute)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:28px;padding:clamp(18px,4vw,36px);margin-top:var(--s2);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 20px 50px rgba(12,27,61,.1)}
+.form h3{grid-column:1/-1;font-size:var(--s1)}
+.form label{display:grid;gap:6px;font-weight:800;font-size:var(--s-half)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-weight:600;padding:13px 14px;border:2px solid #d2d2d7;border-radius:14px;background:#fff;color:var(--text);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--blue)}
+.form button{grid-column:1/-1;font:inherit;font-weight:800;border:0;border-radius:999px;padding:15px;background:var(--cran);color:#fff;cursor:pointer}
+.form button:hover{background:var(--blue)}
+.form small{grid-column:1/-1;color:var(--mute);font-weight:600}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s1);width:100%}
+footer h3{color:#fff;font-size:var(--s0);margin-bottom:8px}
+footer li{margin-top:6px}footer a:hover{color:#fff}
+footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:var(--s0);display:flex;flex-wrap:wrap;gap:var(--s0);justify-content:space-between;align-items:center}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+
+
+nav ul a{white-space:nowrap}
+nav ul{gap:clamp(12px,1.6vw,28px)}
+@media(max-width:1180px){.brand span{display:none}}
+.hero .wrap{width:100%}
+
+.plogo{display:block;height:clamp(48px,6vw,64px);width:auto;max-width:100%;margin-bottom:12px}
+.parent-g{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:var(--s2);align-items:stretch}
+.logo-tile{background:#fff;border-radius:24px;display:grid;place-items:center;padding:var(--s1);min-height:clamp(160px,18vw,240px)}
+.logo-tile img{width:100%;max-width:340px;height:auto}
+.parent-g .ph{aspect-ratio:auto!important;grid-column:auto!important;min-height:160px;height:100%}
+@media(max-width:760px){.parent-g{grid-template-columns:1fr 1fr}.logo-tile{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .logo,.hero .cap,.hero h1,.hero p{animation:none;opacity:1;transform:none}.story .w{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="rotaract-logo.jpg" alt="Rotaract logo"><span>Rotaract Club of Agni College of Technology</span></a>
+    <ul>
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#avenues">Avenues</a></li><li><a href="#projects">Projects</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#events">Events</a></li><li><a href="#team">Team</a></li><li><a class="join-nav" href="#joinus">Join Us</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="top">
+
+<header class="hero dark" id="home">
+  <figure class="ph herobg" data-src="images/hero" data-alt=""></figure>
+  <div class="wrap">
+    <img class="logo" src="rotaract-logo.jpg" alt="Rotaract Club of Agni College of Technology logo">
+    <span class="cap">Rotaract Club of Agni College of Technology · District 3234</span>
+    <h1>Young people. Real work.</h1>
+    <p>Chartered in 2026, 86+ members strong, and already out of the classroom and into Chennai.</p>
+    <div class="ctas"><a class="cta" href="#projects">Explore our work</a><a class="cta ghost" href="#joinus">Join us</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="strip">
+    <div><b>86+</b><span>Active members</span></div>
+    <div><b>17</b><span>Projects completed</span></div>
+    <div><b>2,800</b><span>Students screened</span></div>
+    <div><b>2026</b><span>Year chartered</span></div>
+  </div>
+</div>
+
+<section class="chapter after-strip" id="about">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">About us</span>
+        <h2>Students serving Chennai since 2026.</h2>
+        <p class="body">The Rotaract Club of Agni College of Technology is a community of students who want to be useful. As part of Rotary International’s Rotaract movement, we run community projects, build leadership skills and make friends who share the same drive to serve.</p>
+      </div>
+      <div class="badges" style="padding-top:2.2em"><span>Est. 2026</span><span>District 3234</span><span>Service Above Self</span></div>
+    </div>
+    <p class="story" id="lit" style="margin-top:var(--s2)">It began with students at Agni College of Technology who wanted to be useful. In 2026 they became a chartered Rotaract club, sponsored by the Rotary Club of Chennai Legends. Today more than 86 of us meet every Wednesday, and every month we leave campus to do something that matters.</p>
+    <figure class="ph wide" data-src="images/club-1" data-alt="The Rotaract Club of Agni College of Technology"><span>Photo space · Our club together</span><small>images/club-1.jpg</small></figure>
+    <div class="tri">
+      <div class="card"><span class="eyebrow">Rotaract club</span><h3>Rotaract Club of Agni College of Technology</h3><p>Est. 2026, on the OMR campus in Thazhambur, Chennai.</p></div>
+      <div class="card"><span class="eyebrow">Parent club</span><img class="plogo" src="rotary-logo.png" alt="Rotary Club of Chennai Legends logo"><h3>Rotary Club of Chennai Legends</h3><p>Our sponsoring club, whose guidance and support make our projects possible.</p></div>
+      <div class="card"><span class="eyebrow">Our district</span><h3>Rotaract District 3234</h3><p>A wider network of Rotarians and Rotaractors, with whom we co-host projects across Chennai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter soft" id="parent">
+  <div class="wrap">
+    <span class="eyebrow">Our parent club</span>
+    <h2>Sponsored by the Rotary Club of Chennai Legends.</h2>
+    <div class="parent-g">
+      <div class="logo-tile"><img src="rotary-logo.png" alt="Rotary Club of Chennai Legends logo"></div>
+      <figure class="ph" data-src="images/parent-1" data-alt="Rotary Club of Chennai Legends"><span>Photo space · Parent club</span><small>images/parent-1.jpg</small></figure>
+      <figure class="ph" data-src="images/parent-2" data-alt="Rotary Club of Chennai Legends with our club"><span>Photo space · Parent club</span><small>images/parent-2.jpg</small></figure>
+    </div>
+    <p class="lead" style="font-size:var(--s0);font-weight:700">Their guidance and mentorship let us take on projects like Anbin Sirippu, The Connecting Dots and Freelancing 101.</p>
+  </div>
+</section>
+
+<section class="chapter dark">
+  <div class="wrap">
+    <span class="eyebrow">Why we exist</span>
+    <h2>Fellowship with a job to do.</h2>
+    <div class="mv">
+      <div><h3>Our mission</h3><p>To empower the students of Agni College of Technology to become visionary leaders through impactful community service, professional development, and unwavering fellowship.</p></div>
+      <div><h3>Our vision</h3><p>To foster a dynamic campus culture where every Agni student evolves into a responsible global citizen, leading sustainable initiatives that create lasting positive change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="avenues">
+  <div class="wrap">
+    <span class="eyebrow">Our avenues</span>
+    <h2>Four ways we create change.</h2>
+    <p class="lead">Rotary gives every club the same four avenues of service.</p>
+    <div class="four">
+      <div class="av-c a1"><i>01</i><h3>Club service</h3><p>Keeping the club strong: the meetings, the fellowship, and the people who run them.</p></div>
+      <div class="av-c a2"><i>02</i><h3>Community service</h3><p>Projects that reach beyond campus and are built to outlast whoever started them.</p></div>
+      <div class="av-c a3"><i>03</i><h3>Professional service</h3><p>Skills we teach each other, from freelancing to the first time someone runs a budget.</p></div>
+      <div class="av-c a4"><i>04</i><h3>International service</h3><p>Friendships and joint work with Rotaractors in other countries.</p></div>
+    </div>
+    <p class="also">Plus a blood bank team, and creative and editorial teams that make sure the work gets seen and remembered.</p>
+  </div>
+</section>
+
+<section class="chapter soft" id="projects">
+  <div class="wrap">
+    <span class="eyebrow">Signature projects</span>
+    <h2>Work that moves the needle.</h2>
+    <p class="lead">Six of our seventeen projects from July to November. Tap a card for its story.</p>
+    <div class="cards"><a class="pc" href="projects.html#medical-camp"><figure class="ph" data-src="images/07-medical-camp-1" data-alt="Medical Screening Camp"><span>Photo space</span><small>images/07-medical-camp-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">5–9 Oct 2026</span><h4>Medical Screening Camp</h4><span class="role r-org">Organiser</span><p class="fig">~2,800 students screened</p><span class="go">Read the story →</span></div></a><a class="pc" href="projects.html#fizz"><figure class="ph" data-src="images/05-fizz-1" data-alt="FIZZ – Culturals for a Cause"><span>Photo space</span><small>images/05-fizz-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">31 Aug 2026</span><h4>FIZZ – Culturals for a Cause</h4><span class="role r-sup">Supporting club</span><p class="fig">1,700 participants</p><span class="go">Read the story →</span></div></a><a class="pc" href="projects.html#blood-bank"><figure class="ph" data-src="images/06-blood-bank-1" data-alt="Blood Bank – Blood Donation Camp"><span>Photo space</span><small>images/06-blood-bank-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">6 Sep 2026</span><h4>Blood Bank – Blood Donation Camp</h4><span class="role r-co">Co-host</span><p class="fig">12 clubs together</p><span class="go">Read the story →</span></div></a><a class="pc" href="projects.html#anbin-sirippu"><figure class="ph" data-src="images/11-anbin-sirippu-1" data-alt="Anbin Sirippu"><span>Photo space</span><small>images/11-anbin-sirippu-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">5–6 Nov 2026</span><h4>Anbin Sirippu</h4><span class="role r-org">Organiser</span><p class="fig">~250 beneficiaries</p><span class="go">Read the story →</span></div></a><a class="pc" href="projects.html#hug-ryla"><figure class="ph" data-src="images/09-hug-ryla-1" data-alt="HUG RYLA 6.0"><span>Photo space</span><small>images/09-hug-ryla-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">24–25 Oct 2026</span><h4>HUG RYLA 6.0</h4><span class="role r-co">Co-host</span><p class="fig">50 Rylarians</p><span class="go">Read the story →</span></div></a><a class="pc" href="projects.html#begin"><figure class="ph" data-src="images/04-begin-1" data-alt="Begin Workshop"><span>Photo space</span><small>images/04-begin-1.jpg</small></figure><div class="pc-b"><span class="eyebrow">27–28 Aug 2026</span><h4>Begin Workshop</h4><span class="role r-org">Organiser</span><p class="fig">~700 students reached</p><span class="go">Read the story →</span></div></a></div>
+    <a class="btn" href="projects.html">See all 17 projects →</a>
+  </div>
+</section>
+
+<section class="chapter" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">Gallery</span>
+    <h2>Moments that inspire.</h2>
+    <p class="lead">Snapshots from our events, projects and community work.</p>
+    <div class="mosaic"><figure class="ph g1" data-src="images/gallery-1" data-alt="Club moment 1"><span>Photo space</span><small>images/gallery-1.jpg</small></figure><figure class="ph g2" data-src="images/gallery-2" data-alt="Club moment 2"><span>Photo space</span><small>images/gallery-2.jpg</small></figure><figure class="ph g3" data-src="images/gallery-3" data-alt="Club moment 3"><span>Photo space</span><small>images/gallery-3.jpg</small></figure><figure class="ph g4" data-src="images/gallery-4" data-alt="Club moment 4"><span>Photo space</span><small>images/gallery-4.jpg</small></figure><figure class="ph g5" data-src="images/gallery-5" data-alt="Club moment 5"><span>Photo space</span><small>images/gallery-5.jpg</small></figure><figure class="ph g6" data-src="images/gallery-6" data-alt="Club moment 6"><span>Photo space</span><small>images/gallery-6.jpg</small></figure><figure class="ph g7" data-src="images/gallery-7" data-alt="Club moment 7"><span>Photo space</span><small>images/gallery-7.jpg</small></figure><figure class="ph g8" data-src="images/gallery-8" data-alt="Club moment 8"><span>Photo space</span><small>images/gallery-8.jpg</small></figure></div>
+  </div>
+</section>
+
+<section class="chapter dark" id="events">
+  <div class="wrap">
+    <span class="eyebrow">Events &amp; calendar</span>
+    <h2>Come be there.</h2>
+    <p class="lead">Pick a date, switch between upcoming and past events, or filter by our role.</p>
+    <div class="ev">
+      <div class="cal">
+        <div class="cal-h"><button id="prev" aria-label="Previous month">‹</button><h3 id="mlabel"></h3><button id="next" aria-label="Next month">›</button></div>
+        <div class="cal-g" id="grid"></div>
+      </div>
+      <div>
+        <div class="tabs"><button data-t="up" aria-pressed="false">Upcoming <span id="cu"></span></button><button data-t="past" aria-pressed="false">Past <span id="cp"></span></button><button data-t="all" aria-pressed="true">All <span id="ca"></span></button>
+          <select id="role" aria-label="Filter by our role"><option value="">All roles</option><option>Co-host</option><option>Collaborating club</option><option>Organiser</option><option>Supporting club</option></select></div>
+        <div class="evl" id="evl"></div>
+      </div>
+    </div>
+    <p class="lead" style="font-size:var(--s0)">Every Wednesday at 7 PM: general body meeting · Every month: a weekend project · February and September: induction.</p>
+  </div>
+</section>
+
+<section class="chapter" id="team">
+  <div class="wrap">
+    <span class="eyebrow">Leadership</span>
+    <h2>The people behind the impact.</h2>
+    <p class="lead">The 2026–27 board, elected by the general body.</p>
+    <div class="people"><div class="pp"><figure class="ph avatar" data-src="images/team-madhesh-ravi" data-alt="Rtr. Madhesh Ravi">MR</figure><b>Rtr. Madhesh Ravi</b><span>President</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-yogeshwaran" data-alt="Rtr. Yogeshwaran">Y</figure><b>Rtr. Yogeshwaran</b><span>Vice President</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-aaruhya-kumar" data-alt="Rtr. Aaruhya Kumar">AK</figure><b>Rtr. Aaruhya Kumar</b><span>Secretary</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-sadhana" data-alt="Rtr. Sadhana">S</figure><b>Rtr. Sadhana</b><span>Joint Secretary</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-mahalakshmi-a" data-alt="Rtr. Mahalakshmi A">MA</figure><b>Rtr. Mahalakshmi A</b><span>Treasurer</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-rahav" data-alt="Rtr. Rahav">R</figure><b>Rtr. Rahav</b><span>PRO</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-vishnu-karnan" data-alt="Rtr. Vishnu Karnan">VK</figure><b>Rtr. Vishnu Karnan</b><span>Chief Sergeant-at-Arms</span></div><div class="pp"><figure class="ph avatar" data-src="images/team-santhosh" data-alt="Rtr. Santhosh">S</figure><b>Rtr. Santhosh</b><span>Deputy Sergeant-at-Arms</span></div></div>
+    <div class="teams">
+      <div class="team"><h3>Guidance</h3><p><b>Dr. Srinivasan Alavandar</b>, principal · <b>Dr. S. Sundaramoorthy</b>, faculty coordinator</p></div>
+      <div class="team"><h3>Club service</h3><p><b>Rtr. Vidhya</b>, director · Rtr. Harish, associate</p></div>
+      <div class="team"><h3>Community service</h3><p><b>Rtr. Prajeevan</b>, director · Rtr. Sherin Gritto, associate</p></div>
+      <div class="team"><h3>International service</h3><p><b>Rtr. Nethan Reddy</b>, director · Rtr. Manju Shri, associate</p></div>
+      <div class="team"><h3>Professional service</h3><p><b>Rtr. Kulothungan</b>, director · Rtr. Balaji, associate</p></div>
+      <div class="team"><h3>Blood bank</h3><p><b>Rtr. Mukesh</b>, director · Rtr. Kanha Muduli, associate</p></div>
+      <div class="team"><h3>Creative team</h3><p><b>Rtr. Maghalakshmi P</b>, director · Rtr. Sri Durga, associate</p></div>
+      <div class="team"><h3>Editorial team</h3><p><b>Rtr. Tamizharasu K</b>, director · Rtr. Tinu Aakash, Rtr. Narendhiran, Rtr. Sudharsan S, associates</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter soft" id="joinus">
+  <div class="wrap">
+    <span class="eyebrow">Join us</span>
+    <h2>Be part of the change.</h2>
+    <p class="lead">Join a community of Agni students making a measurable difference across Chennai. Questions? Write to rotaractclubofact@gmail.com or call +91 63742 96043.</p>
+    <div class="perks">
+      <div class="card"><h3>Community impact</h3><p>Lead hands-on projects in health, education and civic welfare.</p></div>
+      <div class="card"><h3>Leadership &amp; skills</h3><p>Sharpen public speaking, event execution and team leadership in real roles.</p></div>
+      <div class="card"><h3>Peer &amp; mentor network</h3><p>Meet driven peers and experienced Rotarians across District 3234.</p></div>
+      <div class="card"><h3>Global movement</h3><p>Be part of Rotary International’s worldwide fellowship of young leaders.</p></div>
+    </div>
+    <h3 style="font-size:var(--s1);margin-top:var(--s2)">How membership works</h3>
+    <div class="steps">
+      <div><i>STEP 01</i><b>Reach out</b><p>Email or call the board and tell us what you’re interested in.</p></div>
+      <div><i>STEP 02</i><b>Meet the club</b><p>Join a Wednesday meeting or a weekend project.</p></div>
+      <div><i>STEP 03</i><b>Get inducted</b><p>Inductions run in February and September.</p></div>
+    </div>
+    <a class="btn" href="mailto:rotaractclubofact@gmail.com?subject=I%20want%20to%20join%20Rotaract%20ACT">Email the board to join</a>
+    <div class="faq" style="margin-top:var(--s2)">
+      <details open><summary>Do I need Rotary experience to join?</summary><p>No. Most first-years have never heard of Rotary. We explain how District, Rotaract and the sponsoring club fit together during induction.</p></details>
+      <details><summary>How much time does it take?</summary><p>One Wednesday meeting and one weekend project a month, at minimum. It grows if you take a director or committee role.</p></details>
+      <details><summary>Is there a membership fee?</summary><p>Yes, a small annual fee that covers district affiliation and project seed funding. We share the full breakdown at induction.</p></details>
+      <details><summary>Can I join mid-year?</summary><p>Yes. Inductions run in February and September.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Rotaract Club of Agni College of Technology</h3><p>Making a positive difference in our community through service and leadership.</p><p style="margin-top:8px">Est. 2026 · Parent club: Rotary Club of Chennai Legends · Rotaract District 3234</p><p style="margin-top:8px"><a href="https://www.instagram.com/rac_agni?igsh=OG9majNwYXB0b3Jq" target="_blank" rel="noopener" style="font-weight:700;color:#dbe3f3">Follow us on Instagram</a></p></div>
+      <div><h3>Explore</h3><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#avenues">Avenues</a></li><li><a href="#projects">Projects</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#events">Events</a></li><li><a href="#team">Team</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:rotaractclubofact@gmail.com">rotaractclubofact@gmail.com</a></li><li><a href="tel:+916374296043">+91 63742 96043</a></li><li><a href="tel:+919344531196">+91 93445 31196</a></li><li>Agni College of Technology, Old Mahabalipuram Road, Thazhambur, Chennai 600130</li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Rotaract Club of Agni College of Technology · Rotary International District 3234</span><span class="chip"><img src="district-banners-combined.png" alt="Rotary and Rotaract District 3234"></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var el=document.getElementById('lit');
+  var keys=['useful.','chartered','Rotaract','club,','matters.'];
+  var words=el.textContent.trim().split(/\s+/);
+  el.textContent='';
+  var spans=words.map(function(t,i){
+    var s=document.createElement('span');
+    s.className='w'+(keys.indexOf(t)>-1&&t!=='Rotaract'&&t!=='club,'&&t!=='chartered'?' key':'');
+    s.textContent=t;
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(){
+    var r=el.getBoundingClientRect(),vh=window.innerHeight;
+    var p=reduce?1:Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.25)));
+    var n=Math.round(p*spans.length);
+    spans.forEach(function(s,i){s.classList.toggle('on',i<n)});
+  }
+  addEventListener('scroll',paint,{passive:true});
+  addEventListener('resize',paint);
+  paint();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.ph[data-src]').forEach(function(f){
+    var base=f.dataset.src,ex=['jpg','jpeg','png','webp'],i=0;
+    (function t(){
+      if(i>=ex.length)return;
+      var im=new Image();
+      im.onload=function(){im.alt=f.dataset.alt||'';f.classList.add('filled');f.textContent='';f.appendChild(im)};
+      im.onerror=function(){i++;t()};
+      im.src=base+'.'+ex[i];
+    })();
+  });
+})();
+</script>
+<script>
+(function(){
+  var EV=[{"s": "2026-07-12", "e": "2026-07-12", "t": "NYRA – Club Orientation", "r": "Collaborating club", "u": "projects.html#nyra", "f": "7 Rotaract clubs together"}, {"s": "2026-08-01", "e": "2026-08-01", "t": "ARAN – Installation Ceremony", "r": "Organiser", "u": "projects.html#aran", "f": "37 members attended"}, {"s": "2026-08-07", "e": "2026-08-07", "t": "No Drug Awareness Campaign", "r": "Organiser", "u": "projects.html#no-drug", "f": "Campus-wide campaign"}, {"s": "2026-08-27", "e": "2026-08-28", "t": "Begin Workshop", "r": "Organiser", "u": "projects.html#begin", "f": "~700 students reached"}, {"s": "2026-08-31", "e": "2026-08-31", "t": "FIZZ – Culturals for a Cause", "r": "Supporting club", "u": "projects.html#fizz", "f": "1,700 participants"}, {"s": "2026-09-06", "e": "2026-09-06", "t": "Blood Bank – Blood Donation Camp", "r": "Co-host", "u": "projects.html#blood-bank", "f": "12 clubs together"}, {"s": "2026-10-05", "e": "2026-10-09", "t": "Medical Screening Camp", "r": "Organiser", "u": "projects.html#medical-camp", "f": "~2,800 students screened"}, {"s": "2026-10-14", "e": "2026-10-14", "t": "All Is Well", "r": "Collaborating club", "u": "projects.html#all-is-well", "f": "50 participants"}, {"s": "2026-10-24", "e": "2026-10-25", "t": "HUG RYLA 6.0", "r": "Co-host", "u": "projects.html#hug-ryla", "f": "50 Rylarians"}, {"s": "2026-10-31", "e": "2026-10-31", "t": "The Network Effect", "r": "Co-host", "u": "projects.html#network-effect", "f": "100 participants"}, {"s": "2026-11-05", "e": "2026-11-06", "t": "Anbin Sirippu", "r": "Organiser", "u": "projects.html#anbin-sirippu", "f": "~250 beneficiaries"}, {"s": "2026-11-16", "e": "2026-11-16", "t": "C2C – Campus Cleaning Drive", "r": "Organiser", "u": "projects.html#c2c", "f": "Volunteer-led campus drive"}, {"s": "2026-11-20", "e": "2026-11-20", "t": "StepIn – Green Rotaractors Orientation", "r": "Organiser", "u": "projects.html#stepin", "f": "70 participants"}, {"s": "2026-11-25", "e": "2026-11-25", "t": "The Connecting Dots", "r": "Organiser", "u": "projects.html#connecting-dots", "f": "34 participants"}, {"s": "2026-11-27", "e": "2026-11-27", "t": "Freelancing 101", "r": "Organiser", "u": "projects.html#freelancing-101", "f": "23 participants"}, {"s": "2026-11-29", "e": "2026-11-29", "t": "LoL – RYLA 2.0", "r": "Organiser", "u": "projects.html#lol-ryla", "f": "12 co-hosting clubs"}, {"s": "2026-11-28", "e": "2026-11-28", "t": "Flashback Fiesta", "r": "Organiser", "u": "projects.html#flashback-fiesta", "f": "Online meet"}],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var y=2026,m=10,tab='all',role='',sel=null,today=new Date().toISOString().slice(0,10);
+  var g=document.getElementById('grid'),L=document.getElementById('evl');
+  function iso(d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+  function okTab(e){return tab==='all'||(tab==='up'?e.e>=today:e.e<today)}
+  function okRole(e){return !role||e.r===role}
+  function render(){
+    document.getElementById('mlabel').textContent=M[m]+' '+y;
+    var h='',n=new Date(y,m+1,0).getDate(),f=new Date(y,m,1).getDay();
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d){h+='<div class="dn">'+d+'</div>'});
+    for(var i=0;i<f;i++)h+='<i></i>';
+    for(var d=1;d<=n;d++){var k=iso(d),has=EV.some(function(e){return e.s<=k&&k<=e.e&&okTab(e)&&okRole(e)});
+      h+='<button data-d="'+k+'" class="'+(has?'has ':'')+(sel===k?'sel':'')+'">'+d+'</button>'}
+    g.innerHTML=h;
+    var base=EV.filter(okRole);
+    document.getElementById('cu').textContent=base.filter(function(e){return e.e>=today}).length;
+    document.getElementById('cp').textContent=base.filter(function(e){return e.e<today}).length;
+    document.getElementById('ca').textContent=base.length;
+    var ms=y+'-'+String(m+1).padStart(2,'0'),list=EV.filter(function(e){
+      if(!okTab(e)||!okRole(e))return false;
+      return sel?(e.s<=sel&&sel<=e.e):(e.s.slice(0,7)===ms||e.e.slice(0,7)===ms)});
+    L.innerHTML=list.length?list.map(function(e){var d=new Date(e.s+'T00:00');
+      return '<a class="evi" href="'+e.u+'"><time><b>'+d.getDate()+'</b>'+M[d.getMonth()].slice(0,3)+'</time><div><h4>'+e.t+'</h4><p>'+e.r+' · '+e.f+'</p></div></a>'}).join(''):'<p class="empty">No events scheduled '+(sel?'on this day':'this month')+'</p>';
+  }
+  g.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;sel=sel===b.dataset.d?null:b.dataset.d;render()});
+  document.getElementById('prev').onclick=function(){m--;if(m<0){m=11;y--}sel=null;render()};
+  document.getElementById('next').onclick=function(){m++;if(m>11){m=0;y++}sel=null;render()};
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
+  document.getElementById('role').onchange=function(){role=this.value;render()};
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All projects — Rotaract Club of Agni College of Technology</title>
+<meta name="theme-color" content="#0c1b3d">
+<meta name="description" content="Every project of the Rotaract Club of Agni College of Technology in Rotary Year 2026–27, month by month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ----------
+   One typeface. Type scale = base × 1.618 (golden ratio):
+   s0 18px · s1 29px · s2 47px · s3 76px  (small text sits at half a step, base ÷ √1.618) */
+:root{
+  --phi:1.618;
+  --u:clamp(1rem,.94rem + .3vw,1.125rem);
+  --s-half:calc(var(--u) / 1.272);
+  --s0:var(--u);
+  --s1:clamp(1.3rem,1.05rem + 1.1vw,1.85rem);
+  --s2:clamp(2rem,1.3rem + 3vw,3rem);
+  --s3:clamp(2.6rem,1.2rem + 6.2vw,4.75rem);
+  --deep:#0c1b3d; --blue:#0e387a; --paper:#f5f5f7; --text:#1d1d1f; --mute:#515156;
+  --cran:#d41367; --gold:#f7a81b;
+  --pad:clamp(20px,6vw,88px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{font-family:var(--font);font-size:var(--s0);line-height:var(--phi);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:500;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.chapter{padding-block:clamp(64px,11vw,140px)}
+.dark{background:var(--deep);color:#e8edf7}
+.dark h2,.dark h3{color:#fff}
+.soft{background:var(--paper)}
+h2{font-size:var(--s2);max-width:14em}
+.lead{font-size:var(--s1);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:24em;margin-top:var(--s1);color:var(--mute)}
+.dark .lead{color:#aebbd6}
+.skip{position:absolute;left:-9999px;background:var(--gold);color:var(--deep);padding:10px 18px;font-weight:800;z-index:99}
+.skip:focus{left:0}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;height:52px;background:rgba(12,27,61,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:var(--s-half);letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+nav ul{display:flex;gap:clamp(16px,3vw,36px)}
+nav ul a{color:#dbe3f3;font-size:var(--s-half);font-weight:600}
+nav ul a:hover{color:#fff}
+@media(max-width:640px){.brand span{display:none}nav ul{overflow-x:auto;gap:18px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul a{white-space:nowrap;font-weight:700}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:calc(52px + var(--s1)) var(--s1);background:radial-gradient(90% 70% at 85% 110%,rgba(212,19,103,.38),transparent 60%),radial-gradient(70% 60% at 0% 0%,rgba(14,56,122,.9),transparent 70%),var(--deep)}
+.hero .logo{width:calc(var(--s1) * 2.618);height:calc(var(--s1) * 2.618);border-radius:50%;object-fit:cover;margin-bottom:var(--s1);box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.hero h1{font-size:var(--s3);color:#fff;max-width:9em}
+.hero p{font-size:var(--s1);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:#c3cde3;max-width:22em;margin-top:var(--s1)}
+.hero .cap{display:block;font-weight:800;color:var(--gold);margin-bottom:calc(var(--s0) * .8)}
+.hero .logo,.hero .cap,.hero h1,.hero p{opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.16,.84,.44,1) forwards}
+.hero .cap{animation-delay:.15s}.hero h1{animation-delay:.3s}.hero p{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- Chapter 1: scroll-lit story ---------- */
+.story{font-size:var(--s2);font-weight:800;letter-spacing:-.035em;line-height:1.12;max-width:17em}
+.story .w{color:#c9cdd6;transition:color .35s}
+.story .w.on{color:var(--text)}
+.story .w.on.key{color:var(--cran)}
+
+/* ---------- Mission / vision ---------- */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) calc(var(--s1) * 1.618);margin-top:var(--s2)}
+.mv h3{font-size:var(--s1);margin-bottom:var(--s0);color:var(--gold)}
+.mv p{font-size:var(--s0);color:#c3cde3;max-width:30em}
+@media(max-width:760px){.mv{grid-template-columns:1fr}}
+
+/* ---------- Avenues (golden split rows) ---------- */
+.rows{margin-top:var(--s2)}
+.row{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s1);padding-block:var(--s1);border-top:1px solid #d2d2d7;align-items:baseline}
+.row:last-child{border-bottom:1px solid #d2d2d7}
+.row h3{font-size:var(--s1)}
+.row p{color:var(--mute);max-width:32em}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Projects ---------- */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s0);margin-top:var(--s2)}
+.panel{min-height:clamp(240px,30vw,360px);padding:var(--s1);border-radius:28px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.panel h3{font-size:var(--s2);color:#fff;margin-bottom:var(--s0)}
+.panel p{font-size:var(--s0);line-height:1.4;max-width:15em;opacity:.92}
+.p1{background:var(--cran)}.p2{background:var(--blue)}.p3{background:var(--gold);color:var(--deep)}.p3 h3{color:var(--deep)}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.panel{min-height:300px}}
+
+/* ---------- Rhythm of the year ---------- */
+.when{margin-top:var(--s2)}
+.when div{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s1);padding-block:var(--s1);border-top:1px solid rgba(255,255,255,.18)}
+.when div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.when dt{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.when dd{color:#aebbd6;max-width:30em}
+.when dd b{color:#fff;display:block;font-size:calc(var(--s0) * 1.272);margin-bottom:2px}
+@media(max-width:700px){.when div{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Board ---------- */
+.core{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1) var(--s0);margin-top:var(--s2)}
+.core li b{display:block;font-size:var(--s1);line-height:1.1;letter-spacing:-.03em}
+.core li span{color:var(--cran);font-weight:600;font-size:var(--s-half)}
+.teams{margin-top:var(--s2)}
+.team{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s0);padding-block:var(--s0);border-top:1px solid #d2d2d7}
+.team h3{font-size:var(--s0);letter-spacing:-.01em}
+.team p{color:var(--mute)}
+.team p b{color:var(--text);font-weight:600}
+@media(max-width:860px){.core{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.core{grid-template-columns:1fr}}
+@media(max-width:600px){.team{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- Parent club ---------- */
+.parent{text-align:center}
+.parent h2{margin-inline:auto;font-size:var(--s1)}
+.parent img{margin:var(--s1) auto 0;width:min(100%,520px);height:auto}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin-top:var(--s2)}
+details{border-top:1px solid #d2d2d7}
+details:last-child{border-bottom:1px solid #d2d2d7}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding-block:var(--s0);font-weight:800;font-size:var(--s1);letter-spacing:-.025em;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;color:var(--cran);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:var(--s0);max-width:34em}
+
+/* ---------- Contact + footer ---------- */
+.contact h2{font-size:var(--s3);max-width:8em}
+.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-top:var(--s2)}
+.reach h3{font-size:var(--s0);color:var(--gold);margin-bottom:6px;letter-spacing:-.01em}
+.reach p,.reach a{color:#dbe3f3;font-size:var(--s0);overflow-wrap:anywhere}
+.reach a:hover{color:#fff;text-decoration:underline}
+.join{display:inline-block;margin-top:var(--s1);background:#fff;color:var(--deep);font-weight:800;padding:14px 30px;border-radius:999px}
+.join:hover{background:var(--gold)}
+@media(max-width:760px){.reach{grid-template-columns:1fr}.contact h2{font-size:var(--s2)}}
+footer{background:var(--deep);color:#8f9dbb;font-size:var(--s-half);padding-block:var(--s1);border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s0);align-items:center;justify-content:space-between}
+footer .chip{background:#fff;padding:8px 14px;border-radius:10px}
+footer .chip img{height:36px;width:auto}
+
+
+/* ---------- Captions, stats, project story ---------- */
+.eyebrow{display:block;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;text-transform:uppercase;color:var(--cran);margin-bottom:1em}
+.dark .eyebrow,.hero .eyebrow{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s1) var(--s0);margin-top:var(--s2)}
+.stats b{display:block;font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.stats span{display:block;margin-top:.6em;font-weight:700;color:#aebbd6;font-size:var(--s-half);line-height:1.3}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:last-child{grid-column:1/-1}}
+.month{margin-top:calc(var(--s2) * 1.6)}
+.month h3{font-size:var(--s2);color:var(--deep)}
+.month p{font-size:var(--s1);line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--mute);max-width:24em;margin-top:.4em}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) calc(var(--s1) * 1.5);padding-block:var(--s2);border-top:1px solid #d2d2d7;align-items:start;margin-top:var(--s1)}
+.pj.alt .gal{order:2}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border:2px dashed #aeb3c2;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:var(--mute);font-weight:800;font-size:var(--s-half);padding:12px}
+.ph:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.ph:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+.ph small{display:block;font-weight:600;opacity:.75;margin-top:4px;overflow-wrap:anywhere}
+.ph.wide{aspect-ratio:21/9;margin-top:var(--s2)}
+.ph.filled{border:0;background:#000}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj h4{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tag{font-weight:700;color:var(--cran);margin-top:.5em;line-height:1.35}
+.pj .story-p{margin-top:var(--s0);color:var(--text);max-width:34em}
+.role{display:inline-block;font-weight:800;font-size:var(--s-half);padding:4px 12px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.r-org{background:var(--cran)}.r-co{background:var(--blue)}.r-sup{background:var(--gold);color:var(--deep)}
+.facts{margin-top:var(--s0)}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding-block:8px;border-top:1px solid #d2d2d7}
+.facts dt{font-weight:800;font-size:var(--s-half);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.facts dd{font-weight:700}
+.out{margin-top:var(--s0)}
+.out li{padding-left:1.1em;position:relative;color:var(--mute);margin-top:4px}
+.out li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@media(max-width:860px){.pj{grid-template-columns:1fr}.pj.alt .gal{order:0}}
+@media(max-width:420px){.facts div{grid-template-columns:1fr;gap:0}}
+
+
+/* ---------- Home cards + filters ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
+.chip-b{font:inherit;font-weight:800;font-size:var(--s-half);padding:8px 18px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer}
+.chip-b[aria-pressed="true"]{background:var(--deep);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:var(--s1)}
+.pc{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,27,61,.16)}
+.pc .ph{border:0;border-bottom:2px dashed #aeb3c2;border-radius:0;aspect-ratio:16/10}
+.pc .ph.filled{border-bottom:0}
+.pc-b{padding:var(--s0);display:flex;flex-direction:column;gap:6px;flex:1}
+.pc-b .eyebrow{margin-bottom:0;font-size:calc(var(--s-half) * .9)}
+.pc-b h4{font-size:calc(var(--s0) * 1.272);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.pc-b .role{margin:0;align-self:flex-start}
+.pc-b .fig{font-weight:700;color:var(--mute);margin-top:auto;padding-top:6px}
+.pc-b .go{font-weight:800;color:var(--cran);font-size:var(--s-half)}
+.pc[hidden]{display:none}
+.btn{display:inline-block;margin-top:var(--s1);background:var(--deep);color:#fff;font-weight:800;padding:14px 30px;border-radius:999px}
+.btn:hover{background:var(--cran)}
+.pj{scroll-margin-top:70px}
+
+
+/* ================= v3: template-style home ================= */
+nav .join-nav{background:var(--gold);color:var(--deep)!important;font-weight:800;padding:7px 18px;border-radius:999px}
+nav ul{align-items:center}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.ph.herobg{position:absolute;inset:0;border:0!important;border-radius:0;background:none;aspect-ratio:auto!important;opacity:.38;padding:0;display:block}
+.ph.herobg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s1)}
+.hero .ctas a{opacity:1;transform:none;animation:none}
+.cta{display:inline-block;font-weight:800;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--deep)}
+.cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cta:hover{background:#fff;color:var(--deep)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(12,27,61,.18);margin-top:calc(var(--s2) * -1.3);position:relative;z-index:2;overflow:hidden}
+.strip div{padding:var(--s1);border-left:1px solid #e3e3e8}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cran)}
+.strip span{display:block;margin-top:.5em;font-weight:700;color:var(--mute);font-size:var(--s-half)}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid #e3e3e8}}
+.after-strip{padding-top:calc(var(--s2) * 1.2)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s1) calc(var(--s1) * 2);align-items:start}
+.split p.body{font-size:var(--s0);max-width:34em;margin-top:var(--s0)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badges span{font-weight:800;font-size:var(--s-half);padding:8px 16px;border-radius:999px;background:var(--paper);color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--s2)}
+.card{background:var(--paper);border-radius:24px;padding:var(--s1)}
+.card .eyebrow{margin-bottom:.5em}
+.card h3{font-size:var(--s1);margin-bottom:.5em}
+.card p{color:var(--mute)}
+@media(max-width:860px){.tri{grid-template-columns:1fr}}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:var(--s2)}
+.av-c{border-radius:28px;padding:var(--s1);min-height:clamp(220px,24vw,300px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .25s}
+.av-c:hover{transform:translateY(-6px)}
+.av-c i{font-style:normal;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;margin-bottom:auto;opacity:.85}
+.av-c h3{font-size:var(--s1);color:inherit;margin-bottom:.4em}
+.av-c p{line-height:1.4;font-weight:600}
+.a1{background:var(--cran)}.a2{background:var(--blue)}.a3{background:var(--gold);color:var(--deep)}.a4{background:var(--deep)}
+.also{margin-top:var(--s1);font-weight:700;color:var(--mute)}
+@media(max-width:960px){.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.four{grid-template-columns:1fr}}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(110px,17vw,210px);gap:12px;margin-top:var(--s2)}
+.mosaic .ph{aspect-ratio:auto!important;height:100%;border-radius:20px}
+.mosaic .ph.g1{grid-column:span 2;grid-row:span 2}
+.mosaic .ph.g4{grid-column:span 2}
+@media(max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic .ph.g4{grid-column:span 2}}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s1) calc(var(--s1) * 1.6);margin-top:var(--s2);align-items:start}
+.cal{background:rgba(255,255,255,.06);border-radius:24px;padding:var(--s0)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h h3{font-size:var(--s1)}
+.cal-h button{font:inherit;font-weight:800;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.cal-h button:hover{background:var(--gold);color:var(--deep)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-g .dn{font-weight:800;font-size:var(--s-half);color:#aebbd6;padding-block:6px}
+.cal-g button,.cal-g i{aspect-ratio:1;border:0;border-radius:12px;font:inherit;font-weight:700;background:transparent;color:#dbe3f3}
+.cal-g button{cursor:pointer;position:relative}
+.cal-g button.has{background:rgba(247,168,27,.2);color:#fff}
+.cal-g button.has::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.cal-g button.sel{background:var(--gold);color:var(--deep)}
+.cal-g button.sel::after{background:var(--deep)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:var(--s0)}
+.tabs button,.tabs select{font:inherit;font-weight:800;font-size:var(--s-half);padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.tabs select{margin-left:auto}.tabs option{color:#000}
+.evl{display:grid;gap:10px}
+.evi{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);color:#fff}
+.evi:hover{background:rgba(255,255,255,.14)}
+.evi time{text-align:center;font-weight:800;line-height:1.05;color:var(--gold)}
+.evi time b{display:block;font-size:var(--s1);color:#fff}
+.evi h4{font-size:calc(var(--s0) * 1.1);letter-spacing:-.02em}
+.evi p{color:#aebbd6;font-weight:600;font-size:var(--s-half)}
+.empty{color:#aebbd6;font-weight:700;padding:var(--s0);border:2px dashed rgba(255,255,255,.25);border-radius:18px}
+@media(max-width:900px){.ev{grid-template-columns:1fr}}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1) 18px;margin-top:var(--s2)}
+.pp{text-align:left}
+.pp .ph.avatar{width:clamp(84px,10vw,112px);aspect-ratio:1!important;border-radius:50%;padding:0;font-size:var(--s1);color:var(--blue);display:flex;margin-bottom:12px}
+.pp .ph.avatar img{border-radius:50%}
+.pp b{display:block;font-size:calc(var(--s0) * 1.15);line-height:1.15;letter-spacing:-.02em}
+.pp span{color:var(--cran);font-weight:700;font-size:var(--s-half)}
+@media(max-width:860px){.people{grid-template-columns:repeat(2,1fr)}}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--s2)}
+.perks .card{background:#fff}
+@media(max-width:700px){.perks{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--s1);counter-reset:s}
+.steps div{border-top:4px solid var(--cran);padding-top:12px}
+.steps i{font-style:normal;font-weight:800;font-size:var(--s-half);letter-spacing:.14em;color:var(--cran)}
+.steps b{display:block;font-size:var(--s1);letter-spacing:-.03em}
+.steps p{color:var(--mute)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:28px;padding:clamp(18px,4vw,36px);margin-top:var(--s2);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 20px 50px rgba(12,27,61,.1)}
+.form h3{grid-column:1/-1;font-size:var(--s1)}
+.form label{display:grid;gap:6px;font-weight:800;font-size:var(--s-half)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-weight:600;padding:13px 14px;border:2px solid #d2d2d7;border-radius:14px;background:#fff;color:var(--text);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--blue)}
+.form button{grid-column:1/-1;font:inherit;font-weight:800;border:0;border-radius:999px;padding:15px;background:var(--cran);color:#fff;cursor:pointer}
+.form button:hover{background:var(--blue)}
+.form small{grid-column:1/-1;color:var(--mute);font-weight:600}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s1);width:100%}
+footer h3{color:#fff;font-size:var(--s0);margin-bottom:8px}
+footer li{margin-top:6px}footer a:hover{color:#fff}
+footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:var(--s0);display:flex;flex-wrap:wrap;gap:var(--s0);justify-content:space-between;align-items:center}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+
+
+nav ul a{white-space:nowrap}
+nav ul{gap:clamp(12px,1.6vw,28px)}
+@media(max-width:1180px){.brand span{display:none}}
+.hero .wrap{width:100%}
+
+.plogo{display:block;height:clamp(48px,6vw,64px);width:auto;max-width:100%;margin-bottom:12px}
+.parent-g{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:var(--s2);align-items:stretch}
+.logo-tile{background:#fff;border-radius:24px;display:grid;place-items:center;padding:var(--s1);min-height:clamp(160px,18vw,240px)}
+.logo-tile img{width:100%;max-width:340px;height:auto}
+.parent-g .ph{aspect-ratio:auto!important;grid-column:auto!important;min-height:160px;height:100%}
+@media(max-width:760px){.parent-g{grid-template-columns:1fr 1fr}.logo-tile{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .logo,.hero .cap,.hero h1,.hero p{animation:none;opacity:1;transform:none}.story .w{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#all">Skip to content</a>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html#home"><img src="rotaract-logo.jpg" alt="Rotaract logo"><span>Rotaract Club of Agni College of Technology</span></a>
+    <ul>
+      <li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#avenues">Avenues</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="index.html#events">Events</a></li><li><a href="index.html#team">Team</a></li><li><a class="join-nav" href="index.html#joinus">Join Us</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<header class="chapter dark" style="padding-top:calc(52px + clamp(64px,10vw,120px))">
+  <div class="wrap">
+    <span class="eyebrow">The full story</span>
+    <h2>Seventeen projects, month by month.</h2>
+    <p class="lead">Every project from 12 July to 29 November 2026, with room for your photos.</p>
+    <a class="join" href="index.html#projects">← Back to home</a>
+  </div>
+</header>
+<section class="chapter soft" id="all" style="padding-top:0">
+  <div class="wrap">
+    <div class="month"><span class="eyebrow">July 2026</span><h3>The first step.</h3><p>We started by learning alongside six other clubs.</p></div><article id="nyra" class="pj"><div class="gal"><figure class="ph" data-src="images/01-nyra-1" data-alt="NYRA – Club Orientation photo 1"><span>Photo space</span><small>images/01-nyra-1.jpg</small></figure><figure class="ph" data-src="images/01-nyra-2" data-alt="NYRA – Club Orientation photo 2"><span>Photo space</span><small>images/01-nyra-2.jpg</small></figure></div><div><span class="eyebrow">Project 01 · 12 Jul 2026 · 9:00 AM</span><h4>NYRA – Club Orientation<span class="role r-co">Collaborating club</span></h4><p class="tag">“Leadership, Friendship and Service – Inspiring Young Minds to Create a Positive Impact.”</p><p class="story-p">Seven Rotaract clubs gathered to introduce newly joined Rotaractors and students to the purpose, values and avenues of Rotaract.</p><dl class="facts"><div><dt>Venue</dt><dd>Dr. M.G.R. Janaki College Auditorium</dd></div><div><dt>Highlight</dt><dd>7 Rotaract clubs together</dd></div></dl><ul class="out"><li>Clear awareness of Rotaract’s purpose, values and avenues</li><li>Better communication, confidence and teamwork</li><li>New friendships and stronger inter-club networking</li></ul></div></article><div class="month"><span class="eyebrow">August 2026</span><h3>Legacy begins here.</h3><p>A new board took office, and the club stepped out onto campus.</p></div><article id="aran" class="pj alt"><div class="gal"><figure class="ph" data-src="images/02-aran-1" data-alt="ARAN – Installation Ceremony photo 1"><span>Photo space</span><small>images/02-aran-1.jpg</small></figure><figure class="ph" data-src="images/02-aran-2" data-alt="ARAN – Installation Ceremony photo 2"><span>Photo space</span><small>images/02-aran-2.jpg</small></figure></div><div><span class="eyebrow">Project 02 · 1 Aug 2026 · 11 AM – 1 PM</span><h4>ARAN – Installation Ceremony<span class="role r-org">Organiser</span></h4><p class="tag">“Legacy Begins Here”</p><p class="story-p">The formal installation of the new Charter Board opened the 2026–27 Rotaract year, and the club’s official website and logo were launched. Chief guest: Dean Dr. A. Kalaimurgan.</p><dl class="facts"><div><dt>Venue</dt><dd>Seminar Hall, Agni College of Technology</dd></div><div><dt>Highlight</dt><dd>37 members attended</dd></div></dl><ul class="out"><li>New club board installed for 2026–27</li><li>Club website and logo launched</li><li>Members encouraged to take up leadership</li></ul></div></article><article id="no-drug" class="pj"><div class="gal"><figure class="ph" data-src="images/03-no-drug-1" data-alt="No Drug Awareness Campaign photo 1"><span>Photo space</span><small>images/03-no-drug-1.jpg</small></figure><figure class="ph" data-src="images/03-no-drug-2" data-alt="No Drug Awareness Campaign photo 2"><span>Photo space</span><small>images/03-no-drug-2.jpg</small></figure></div><div><span class="eyebrow">Project 03 · 7 Aug 2026</span><h4>No Drug Awareness Campaign<span class="role r-org">Organiser</span></h4><p class="tag">“Awareness Begins With Us”</p><p class="story-p">A campus-wide walk and display on the harm of drug abuse. Green Rotaractors presented charts and pictures, and local police personnel attended and appreciated the effort.</p><dl class="facts"><div><dt>Venue</dt><dd>Agni College of Technology campus, ending at the Central Entrance</dd></div><div><dt>Highlight</dt><dd>Campus-wide campaign</dd></div></dl><ul class="out"><li>Awareness of the consequences of drug abuse</li><li>Students encouraged to make healthier choices</li><li>Appreciation from local police personnel</li></ul></div></article><article id="begin" class="pj alt"><div class="gal"><figure class="ph" data-src="images/04-begin-1" data-alt="Begin Workshop photo 1"><span>Photo space</span><small>images/04-begin-1.jpg</small></figure><figure class="ph" data-src="images/04-begin-2" data-alt="Begin Workshop photo 2"><span>Photo space</span><small>images/04-begin-2.jpg</small></figure></div><div><span class="eyebrow">Project 04 · 27–28 Aug 2026</span><h4>Begin Workshop<span class="role r-org">Organiser</span></h4><p class="tag">A two-day workshop on opportunities within and beyond the curriculum</p><p class="story-p">Students learned about Rotaract, service, hackathons, placements and real-world projects. Chairperson: Rtr. Vishnu Karnan.</p><dl class="facts"><div><dt>Highlight</dt><dd>~700 students reached</dd></div></dl><ul class="out"><li>About 700 students reached over two days</li><li>Awareness of leadership and community service</li><li>Students encouraged to explore technical and career opportunities</li></ul></div></article><article id="fizz" class="pj"><div class="gal"><figure class="ph" data-src="images/05-fizz-1" data-alt="FIZZ – Culturals for a Cause photo 1"><span>Photo space</span><small>images/05-fizz-1.jpg</small></figure><figure class="ph" data-src="images/05-fizz-2" data-alt="FIZZ – Culturals for a Cause photo 2"><span>Photo space</span><small>images/05-fizz-2.jpg</small></figure></div><div><span class="eyebrow">Project 05 · 31 Aug 2026</span><h4>FIZZ – Culturals for a Cause<span class="role r-sup">Supporting club</span></h4><p class="tag">Inter-collegiate cultural event in support of Wheels of Love</p><p class="story-p">Organised by the Rotaract Club of Madras with 14 co-host clubs, FIZZ brought competitions, performances and a DJ session to 1,700 participants, and raised funds for wheelchair donations.</p><dl class="facts"><div><dt>Venue</dt><dd>Santhome Matriculation Higher Secondary School, Chennai</dd></div><div><dt>Highlight</dt><dd>1,700 participants</dd></div></dl><ul class="out"><li>A stage for students’ cultural talents</li><li>Event-management experience for Rotaractors</li><li>Support for Wheels of Love (60+ beneficiaries)</li></ul></div></article><div class="month"><span class="eyebrow">September 2026</span><h3>One drop.</h3><p>Twelve clubs came together for one cause.</p></div><article id="blood-bank" class="pj alt"><div class="gal"><figure class="ph" data-src="images/06-blood-bank-1" data-alt="Blood Bank – Blood Donation Camp photo 1"><span>Photo space</span><small>images/06-blood-bank-1.jpg</small></figure><figure class="ph" data-src="images/06-blood-bank-2" data-alt="Blood Bank – Blood Donation Camp photo 2"><span>Photo space</span><small>images/06-blood-bank-2.jpg</small></figure></div><div><span class="eyebrow">Project 06 · 6 Sep 2026 · 10 AM onwards</span><h4>Blood Bank – Blood Donation Camp<span class="role r-co">Co-host</span></h4><p class="tag">“One Drop Can Save a Life.”</p><p class="story-p">A district-level voluntary donation camp where twelve Rotaract clubs of RI District 3234 came together for one life-saving cause. Rtr. Madhesh Ravi represented our club.</p><dl class="facts"><div><dt>Venue</dt><dd>Rosily Higher Secondary School, Chitlapakkam, Chennai</dd></div><div><dt>Highlight</dt><dd>12 clubs together</dd></div></dl><ul class="out"><li>A district-level collaborative donation initiative</li><li>Wider awareness of voluntary blood donation</li><li>Many clubs united for one community cause</li></ul></div></article><div class="month"><span class="eyebrow">October 2026</span><h3>Health, mind and leadership.</h3><p>From 2,800 check-ups to a two-day leadership conclave.</p></div><article id="medical-camp" class="pj"><div class="gal"><figure class="ph" data-src="images/07-medical-camp-1" data-alt="Medical Screening Camp photo 1"><span>Photo space</span><small>images/07-medical-camp-1.jpg</small></figure><figure class="ph" data-src="images/07-medical-camp-2" data-alt="Medical Screening Camp photo 2"><span>Photo space</span><small>images/07-medical-camp-2.jpg</small></figure></div><div><span class="eyebrow">Project 07 · 5–9 Oct 2026</span><h4>Medical Screening Camp<span class="role r-org">Organiser</span></h4><p class="tag">Preventive healthcare for students of Years 1 to 4</p><p class="story-p">Over five days, about 2,800 students had check-ups covering height, weight, blood pressure, blood sugar, eye and ear screening, and doctor consultation.</p><dl class="facts"><div><dt>Venue</dt><dd>Agni College of Technology campus</dd></div><div><dt>Highlight</dt><dd>~2,800 students screened</dd></div></dl><ul class="out"><li>Students gained a general assessment of their health</li><li>Potential concerns identified early</li><li>Students encouraged to prioritise their well-being</li></ul></div></article><article id="all-is-well" class="pj alt"><div class="gal"><figure class="ph" data-src="images/08-all-is-well-1" data-alt="All Is Well photo 1"><span>Photo space</span><small>images/08-all-is-well-1.jpg</small></figure><figure class="ph" data-src="images/08-all-is-well-2" data-alt="All Is Well photo 2"><span>Photo space</span><small>images/08-all-is-well-2.jpg</small></figure><figure class="ph" data-src="images/08-all-is-well-3" data-alt="All Is Well photo 3"><span>Photo space</span><small>images/08-all-is-well-3.jpg</small></figure></div><div><span class="eyebrow">Project 08 · 14 Oct 2026 · 7 PM</span><h4>All Is Well<span class="role r-co">Collaborating club</span></h4><p class="tag">“Your 20’s, Your Peace: Managing Stress & Anxiety”</p><p class="story-p">An online mental health session with Rtr. Pretthe U on healthier ways to respond to stress, with one message at its core: it is okay to pause and ask for help.</p><dl class="facts"><div><dt>Venue</dt><dd>Google Meet (online)</dd></div><div><dt>Highlight</dt><dd>50 participants</dd></div></dl><ul class="out"><li>A platform for open discussion on mental health</li><li>Practical attitudes: pausing, breathing, self-care</li><li>Stronger collaboration between the participating clubs</li></ul></div></article><article id="hug-ryla" class="pj"><div class="gal"><figure class="ph" data-src="images/09-hug-ryla-1" data-alt="HUG RYLA 6.0 photo 1"><span>Photo space</span><small>images/09-hug-ryla-1.jpg</small></figure><figure class="ph" data-src="images/09-hug-ryla-2" data-alt="HUG RYLA 6.0 photo 2"><span>Photo space</span><small>images/09-hug-ryla-2.jpg</small></figure><figure class="ph" data-src="images/09-hug-ryla-3" data-alt="HUG RYLA 6.0 photo 3"><span>Photo space</span><small>images/09-hug-ryla-3.jpg</small></figure><figure class="ph" data-src="images/09-hug-ryla-4" data-alt="HUG RYLA 6.0 photo 4"><span>Photo space</span><small>images/09-hug-ryla-4.jpg</small></figure></div><div><span class="eyebrow">Project 09 · 24–25 Oct 2026</span><h4>HUG RYLA 6.0<span class="role r-co">Co-host</span></h4><p class="tag">A two-day residential leadership conclave</p><p class="story-p">Fifty Rylarians from Chennai, Tiruppur and Dindigul spent two days on leadership, project planning, a TED Talk and “The HUG” reflective session. Rtr. P Nethan Reddy was our co-chairman.</p><dl class="facts"><div><dt>Venue</dt><dd>Hindustan College of Arts and Science campus, Kelambakkam</dd></div><div><dt>Highlight</dt><dd>50 Rylarians</dd></div></dl><ul class="out"><li>Rotaractors from three cities united on one platform</li><li>Stronger teamwork and decision-making</li><li>Hands-on project planning and execution</li></ul></div></article><article id="network-effect" class="pj alt"><div class="gal"><figure class="ph" data-src="images/10-network-effect-1" data-alt="The Network Effect photo 1"><span>Photo space</span><small>images/10-network-effect-1.jpg</small></figure><figure class="ph" data-src="images/10-network-effect-2" data-alt="The Network Effect photo 2"><span>Photo space</span><small>images/10-network-effect-2.jpg</small></figure></div><div><span class="eyebrow">Project 10 · 31 Oct 2026</span><h4>The Network Effect<span class="role r-co">Co-host</span></h4><p class="tag">Online networking session</p><p class="story-p">Co-hosted with the Rotaract Club of SRM Easwari, this session gave members of different clubs a shared place to exchange ideas, knowledge and opportunities.</p><dl class="facts"><div><dt>Venue</dt><dd>Online</dd></div><div><dt>Highlight</dt><dd>100 participants</dd></div></dl><ul class="out"><li>Meaningful connections through networking</li><li>Ideas and opportunities shared across clubs</li><li>A platform for collaboration and professional growth</li></ul></div></article><div class="month"><span class="eyebrow">November 2026</span><h3>Giving back.</h3><p>Festive visits, a cleaner campus, and a day built around a cause.</p></div><article id="anbin-sirippu" class="pj"><div class="gal"><figure class="ph" data-src="images/11-anbin-sirippu-1" data-alt="Anbin Sirippu photo 1"><span>Photo space</span><small>images/11-anbin-sirippu-1.jpg</small></figure><figure class="ph" data-src="images/11-anbin-sirippu-2" data-alt="Anbin Sirippu photo 2"><span>Photo space</span><small>images/11-anbin-sirippu-2.jpg</small></figure><figure class="ph" data-src="images/11-anbin-sirippu-3" data-alt="Anbin Sirippu photo 3"><span>Photo space</span><small>images/11-anbin-sirippu-3.jpg</small></figure><figure class="ph" data-src="images/11-anbin-sirippu-4" data-alt="Anbin Sirippu photo 4"><span>Photo space</span><small>images/11-anbin-sirippu-4.jpg</small></figure><figure class="ph" data-src="images/11-anbin-sirippu-5" data-alt="Anbin Sirippu photo 5"><span>Photo space</span><small>images/11-anbin-sirippu-5.jpg</small></figure></div><div><span class="eyebrow">Project 11 · 5–6 Nov 2026</span><h4>Anbin Sirippu<span class="role r-org">Organiser</span></h4><p class="tag">Where Love Becomes a Smile</p><p class="story-p">A Diwali-season visit to five institutions over two days. Volunteers and Green Rotaractors shared sweets, snacks and games with residents. Chairperson: Rtr. Prajeevan.</p><dl class="facts"><div><dt>Venue</dt><dd>Five institutions in Karapakkam, Thiruvanmiyur, Madhuravoyal, Kolathur and Purasawalkam</dd></div><div><dt>Highlight</dt><dd>~250 beneficiaries</dd></div></dl><ul class="out"><li>Festive happiness shared with residents of five institutions</li><li>Stronger teamwork and community engagement</li><li>The spirit of giving reinforced among volunteers</li></ul></div></article><article id="c2c" class="pj alt"><div class="gal"><figure class="ph" data-src="images/12-c2c-1" data-alt="C2C – Campus Cleaning Drive photo 1"><span>Photo space</span><small>images/12-c2c-1.jpg</small></figure><figure class="ph" data-src="images/12-c2c-2" data-alt="C2C – Campus Cleaning Drive photo 2"><span>Photo space</span><small>images/12-c2c-2.jpg</small></figure></div><div><span class="eyebrow">Project 12 · 16 Nov 2026</span><h4>C2C – Campus Cleaning Drive<span class="role r-org">Organiser</span></h4><p class="tag">Clean and Green Campus Initiative</p><p class="story-p">Members and student volunteers worked in teams to clear walkways, parking areas and bus surroundings of plastic bottles, wrappers and other litter.</p><dl class="facts"><div><dt>Venue</dt><dd>Agni College of Technology campus</dd></div><div><dt>Highlight</dt><dd>Volunteer-led campus drive</dd></div></dl><ul class="out"><li>Cleaner selected areas of the campus</li><li>Greater environmental awareness among volunteers</li><li>Better teamwork and a stronger spirit of volunteering</li></ul></div></article><article id="stepin" class="pj"><div class="gal"><figure class="ph" data-src="images/13-stepin-1" data-alt="StepIn – Green Rotaractors Orientation photo 1"><span>Photo space</span><small>images/13-stepin-1.jpg</small></figure><figure class="ph" data-src="images/13-stepin-2" data-alt="StepIn – Green Rotaractors Orientation photo 2"><span>Photo space</span><small>images/13-stepin-2.jpg</small></figure></div><div><span class="eyebrow">Project 13 · 20 Nov 2026 · 1:30 – 3:30 PM</span><h4>StepIn – Green Rotaractors Orientation<span class="role r-org">Organiser</span></h4><p class="tag">Taking the First Step Towards Leadership, Fellowship & Service!</p><p class="story-p">Two sessions introduced Green Rotaractors to how Rotary and Rotaract relate, what CSR projects are, and how to plan one, led by Rtn. Kumar Rajendiran and Rtr. Deepak R.</p><dl class="facts"><div><dt>Highlight</dt><dd>70 participants</dd></div></dl><ul class="out"><li>Foundations of Rotary, Rotaract, CSR and project planning</li><li>Participants encouraged to build leadership</li><li>Encouragement to take part in community service</li></ul></div></article><article id="connecting-dots" class="pj alt"><div class="gal"><figure class="ph" data-src="images/14-connecting-dots-1" data-alt="The Connecting Dots photo 1"><span>Photo space</span><small>images/14-connecting-dots-1.jpg</small></figure><figure class="ph" data-src="images/14-connecting-dots-2" data-alt="The Connecting Dots photo 2"><span>Photo space</span><small>images/14-connecting-dots-2.jpg</small></figure><figure class="ph" data-src="images/14-connecting-dots-3" data-alt="The Connecting Dots photo 3"><span>Photo space</span><small>images/14-connecting-dots-3.jpg</small></figure><figure class="ph" data-src="images/14-connecting-dots-4" data-alt="The Connecting Dots photo 4"><span>Photo space</span><small>images/14-connecting-dots-4.jpg</small></figure></div><div><span class="eyebrow">Project 14 · 25 Nov 2026 · 7 – 8 PM</span><h4>The Connecting Dots<span class="role r-org">Organiser</span></h4><p class="tag">“Every Connection Starts Somewhere.”</p><p class="story-p">An online bonding session for new members with one message: “You don’t need to know everyone. Just make sure nobody feels like a stranger.” Facilitator: Rtr. Sri Durga K.</p><dl class="facts"><div><dt>Venue</dt><dd>Google Meet (online)</dd></div><div><dt>Highlight</dt><dd>34 participants</dd></div></dl><ul class="out"><li>New members encouraged to overcome hesitation</li><li>Inspiration from real-life Rotaract experiences</li><li>Stronger friendships and team relationships</li></ul></div></article><article id="freelancing-101" class="pj"><div class="gal"><figure class="ph" data-src="images/15-freelancing-101-1" data-alt="Freelancing 101 photo 1"><span>Photo space</span><small>images/15-freelancing-101-1.jpg</small></figure><figure class="ph" data-src="images/15-freelancing-101-2" data-alt="Freelancing 101 photo 2"><span>Photo space</span><small>images/15-freelancing-101-2.jpg</small></figure></div><div><span class="eyebrow">Project 15 · 27 Nov 2026 · 7 – 8 PM</span><h4>Freelancing 101<span class="role r-org">Organiser</span></h4><p class="tag">“Work Independently. Grow Limitlessly.”</p><p class="story-p">Rtr. Kulothungan shared his freelancing journey, from a single Fiverr gig in 2022 to a step-by-step guide for landing a first client. Host: Rtr. Balaji Kolla.</p><dl class="facts"><div><dt>Venue</dt><dd>Google Meet (online)</dd></div><div><dt>Highlight</dt><dd>23 participants</dd></div></dl><ul class="out"><li>A clear picture of what freelancing is and how it works</li><li>Participants identified skills they can offer as services</li><li>Awareness of verifying clients and setting payment terms</li></ul></div></article><article id="lol-ryla" class="pj alt"><div class="gal"><figure class="ph" data-src="images/16-lol-ryla-1" data-alt="LoL – RYLA 2.0 photo 1"><span>Photo space</span><small>images/16-lol-ryla-1.jpg</small></figure><figure class="ph" data-src="images/16-lol-ryla-2" data-alt="LoL – RYLA 2.0 photo 2"><span>Photo space</span><small>images/16-lol-ryla-2.jpg</small></figure></div><div><span class="eyebrow">Project 16 · 29 Nov 2026</span><h4>LoL – RYLA 2.0<span class="role r-org">Organiser</span></h4><p class="tag">Youth • Creativity • Fellowship • Service</p><p class="story-p">Chennai Legends and twelve co-hosting clubs spent a day on colouring, games with special guest Kutty Gopi, tote bag painting and a DJ session. Registration contributions will buy toys for an orphanage by the end of December.</p><dl class="facts"><div><dt>Highlight</dt><dd>12 co-hosting clubs</dd></div></dl><ul class="out"><li>Fellowship across thirteen clubs</li><li>Welcome kits for every participant</li><li>A toy donation drive planned for the end of December</li></ul></div></article><article id="flashback-fiesta" class="pj"><div class="gal"><figure class="ph" data-src="images/17-flashback-fiesta-1" data-alt="Flashback Fiesta photo 1"><span>Photo space</span><small>images/17-flashback-fiesta-1.jpg</small></figure><figure class="ph" data-src="images/17-flashback-fiesta-2" data-alt="Flashback Fiesta photo 2"><span>Photo space</span><small>images/17-flashback-fiesta-2.jpg</small></figure><figure class="ph" data-src="images/17-flashback-fiesta-3" data-alt="Flashback Fiesta photo 3"><span>Photo space</span><small>images/17-flashback-fiesta-3.jpg</small></figure><figure class="ph" data-src="images/17-flashback-fiesta-4" data-alt="Flashback Fiesta photo 4"><span>Photo space</span><small>images/17-flashback-fiesta-4.jpg</small></figure></div><div><span class="eyebrow">Project 17 · 28 Nov 2026 · 7 – 8 PM</span><h4>Flashback Fiesta<span class="role r-org">Organiser</span></h4><p class="tag">“A Journey Back to the Moments That Made Us Smile!”</p><p class="story-p">An online memory-sharing meet hosted by Rtr. Vidhya, where Rotaractors swapped childhood memories and funny incidents. Its motto: “Relive the Memories, Reconnect the Moments!”</p><dl class="facts"><div><dt>Venue</dt><dd>Google Meet (online)</dd></div><div><dt>Highlight</dt><dd>Online meet</dd></div></dl><ul class="out"><li>A joyful online platform to share memories</li><li>Better communication and active participation</li><li>A greater sense of belonging among members</li></ul></div></article>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Rotaract Club of Agni College of Technology</h3><p>Making a positive difference in our community through service and leadership.</p><p style="margin-top:8px">Est. 2026 · Parent club: Rotary Club of Chennai Legends · Rotaract District 3234</p><p style="margin-top:8px"><a href="https://www.instagram.com/rac_agni?igsh=OG9majNwYXB0b3Jq" target="_blank" rel="noopener" style="font-weight:700;color:#dbe3f3">Follow us on Instagram</a></p></div>
+      <div><h3>Explore</h3><ul><li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#avenues">Avenues</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="index.html#events">Events</a></li><li><a href="index.html#team">Team</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:rotaractclubofact@gmail.com">rotaractclubofact@gmail.com</a></li><li><a href="tel:+916374296043">+91 63742 96043</a></li><li><a href="tel:+919344531196">+91 93445 31196</a></li><li>Agni College of Technology, Old Mahabalipuram Road, Thazhambur, Chennai 600130</li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Rotaract Club of Agni College of Technology · Rotary International District 3234</span><span class="chip"><img src="district-banners-combined.png" alt="Rotary and Rotaract District 3234"></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.querySelectorAll('.ph[data-src]').forEach(function(f){
+    var base=f.dataset.src,ex=['jpg','jpeg','png','webp'],i=0;
+    (function t(){
+      if(i>=ex.length)return;
+      var im=new Image();
+      im.onload=function(){im.alt=f.dataset.alt||'';f.classList.add('filled');f.textContent='';f.appendChild(im)};
+      im.onerror=function(){i++;t()};
+      im.src=base+'.'+ex[i];
+    })();
+  });
+})();
+</script>
+</body>
+</html>
